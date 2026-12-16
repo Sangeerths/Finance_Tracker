@@ -1,0 +1,22 @@
+name: Supabase database keep-alive
+
+on:
+  schedule:
+    - cron: '17 7 * * *'
+  workflow_dispatch:
+
+jobs:
+  keep-alive:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Call the protected API endpoint
+        env:
+          KEEPALIVE_URL: ${{ secrets.FINANCE_KEEPALIVE_URL }}
+          KEEPALIVE_KEY: ${{ secrets.FINANCE_KEEPALIVE_KEY }}
+        run: |
+          test -n "$KEEPALIVE_URL" || { echo "FINANCE_KEEPALIVE_URL secret is missing"; exit 1; }
+          test -n "$KEEPALIVE_KEY" || { echo "FINANCE_KEEPALIVE_KEY secret is missing"; exit 1; }
+          curl --fail-with-body --silent --show-error --max-time 120 \
+            --retry 3 --retry-delay 10 --retry-all-errors \
+            --header "X-KeepAlive-Key: $KEEPALIVE_KEY" \
+            "$KEEPALIVE_URL"

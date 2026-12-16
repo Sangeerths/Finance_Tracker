@@ -1,0 +1,7 @@
+.vs/
+**/bin/
+**/obj/
+FinanceTracker.Api/appsettings.Development.json
+**/run.*.log
+FinanceTracker.Web/node_modules/
+FinanceTracker.Web/dist/
