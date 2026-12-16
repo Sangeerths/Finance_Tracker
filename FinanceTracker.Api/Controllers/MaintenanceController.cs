@@ -37,7 +37,7 @@ public sealed class MaintenanceController(PostgresConnectionFactory connections,
         }
         catch (Exception exception)
         {
-            logger.LogWarning(exception, "Supabase keep-alive database request failed.");
+            logger.LogWarning(exception, "Database keep-alive request failed.");
             return StatusCode(StatusCodes.Status503ServiceUnavailable, new { status = "unavailable" });
         }
     }
